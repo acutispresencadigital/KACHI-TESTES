@@ -84,6 +84,8 @@ export function useAuth() {
         accessGranted: false,
         createdAt: Date.now(),
       });
+      // Aguarda o documento estar disponível antes de prosseguir
+      await getDoc(userRef);
     }
     return cred;
   };
