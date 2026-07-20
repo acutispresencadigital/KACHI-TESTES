@@ -29,9 +29,9 @@ export interface PlanLimits {
 export const PLAN_LIMITS: Record<PlanTier, PlanLimits> = {
   start: {
     maxProducts: Infinity,
-    crmLevel: 'basic',
-    advancedFinance: false,
-    hasSuppliers: false,
+    crmLevel: 'complete',
+    advancedFinance: true,
+    hasSuppliers: true,
     hasStore: false,
     maxProductsInStore: 0,
   },

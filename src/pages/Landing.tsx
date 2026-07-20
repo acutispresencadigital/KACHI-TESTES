@@ -337,28 +337,25 @@ export const LandingPage = () => {
       <section id="pricing" className="px-6 py-12 max-w-4xl mx-auto text-center">
         <p className="text-[10px] font-black tracking-[0.2em] uppercase text-blue-500 mb-2">Preço</p>
         <h2 className="text-3xl sm:text-4xl font-black tracking-tight leading-none mb-3">Simples assim.</h2>
-        <p className="text-white/55 text-sm font-medium mb-16">30 dias grátis. Depois, contribua a partir de R$ 5/mês.</p>
+        <p className="text-white/55 text-sm font-medium mb-16">15 dias grátis. Depois, contribua a partir de R$ 5/mês.</p>
 
         <div className="max-w-sm mx-auto text-left">
           <div className="bg-blue-600/10 border border-blue-600/30 rounded-2xl p-8 flex flex-col relative overflow-hidden shadow-2xl shadow-blue-600/10">
             <div className="absolute top-0 right-0 bg-blue-600 px-4 py-1 rounded-bl-xl text-[10px] font-black uppercase text-white">⚡ Tudo incluso</div>
             <div className="text-[9px] font-black tracking-[0.2em] uppercase text-blue-500 mb-2">Contribuição Livre</div>
             <div className="text-4xl font-black tracking-tight mb-1">A partir de R$ 5 <span className="text-sm font-medium text-white/30">/mês</span></div>
-            <p className="text-[11px] text-white/55 font-medium mb-8">30 dias grátis para testar. Sem cartão.</p>
+            <p className="text-[11px] text-white/55 font-medium mb-8">15 dias grátis para testar. Sem cartão.</p>
 
             <div className="space-y-3 mb-10">
               {[
-                "Produtos e lotes ilimitados",
+                "Produtos ilimitados",
                 "Controle de estoque completo",
                 "Registro de vendas",
-                "Gastos operacionais",
                 "Dashboard com KPIs",
-                "Disparador de WhatsApp",
-                "Analytics avançado",
+                "Disparo de mensagens para WhatsApp",
                 "Gestão de fornecedores",
-                "Fluxo de caixa completo",
-                "Contas a receber",
-                "Cálculo automático de lucro",
+                "Fluxo de caixa e contas a receber",
+                "Analytics avançado",
               ].map((f, i) => (
                 <div key={i} className="flex items-center gap-3 text-xs font-medium text-white/80">
                   <CheckCircle2 size={14} className="text-green-500 flex-shrink-0" /> {f}
@@ -385,7 +382,7 @@ export const LandingPage = () => {
             </div>
             <h2 className="text-3xl md:text-5xl font-black tracking-tight leading-none mb-4">Organize sua revenda e descubra quanto realmente está lucrando</h2>
             <p className="text-white/40 text-sm md:text-base font-medium max-w-md mx-auto mb-10">
-              Crie sua conta em menos de 1 minuto. Sem cartão de crédito. 30 dias grátis para testar.
+              Crie sua conta em menos de 1 minuto. Sem cartão de crédito. 15 dias grátis para testar.
             </p>
             <button 
               onClick={() => navigate('/cadastro')}

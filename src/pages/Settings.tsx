@@ -306,19 +306,17 @@ export default function SettingsPage() {
                         <h3 className="text-2xl font-black text-[var(--text-main)] mt-3">
                           A partir de R$ 5 <span className="text-sm font-semibold text-[var(--text-muted)]">/mês</span>
                         </h3>
-                        <p className="text-xs text-[var(--text-muted)] mb-4">Você define o valor. 30 dias grátis para testar.</p>
+                        <p className="text-xs text-[var(--text-muted)] mb-4">Você define o valor. 15 dias grátis para testar.</p>
                         <ul className="space-y-2 flex-1">
                           {[
-                            'Produtos e lotes ilimitados',
+                            'Produtos ilimitados',
                             'Controle de estoque completo',
                             'Registro de vendas',
-                            'Gastos operacionais',
                             'Dashboard com KPIs',
-                            'Disparador WhatsApp',
+                            'Disparo de mensagens para WhatsApp',
+                            'Gestão de fornecedores',
+                            'Fluxo de caixa e contas a receber',
                             'Analytics avançado',
-                            'Fornecedores',
-                            'Contas a Receber (parcelado)',
-                            'Fluxo de Caixa completo',
                           ].map(f => (
                             <li key={f} className="flex items-center gap-2 text-sm text-[var(--text-main)]">
                               <CheckCircle size={14} className="text-[#facc15] flex-shrink-0" /> {f}

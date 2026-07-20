@@ -5,7 +5,7 @@ import { useAuth, getUserProfile, UserProfileData } from '../lib/firebase';
 import { ADMIN_EMAILS, SUPORTE_WHATSAPP, PIX_KEY } from '../lib/plan';
 import { WhatsappGate } from './WhatsappGate';
 
-const TRIAL_DAYS = 30;
+const TRIAL_DAYS = 15;
 
 function diasRestantes(trialStart: number): number {
   const remaining = TRIAL_DAYS * 86400000 - (Date.now() - trialStart);
@@ -44,7 +44,8 @@ export function TrialGate({ children }: { children: React.ReactNode }) {
   }, [user]);
 
   if (!loaded) return null;
-  if (!user || !profile) return <>{children}</>;
+  if (!user) return <>{children}</>;
+  if (!profile) return null;
 
   // Admin nunca bloqueia
   if (ADMIN_EMAILS.includes(user.email || '')) return <>{children}</>;
