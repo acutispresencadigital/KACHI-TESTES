@@ -11,6 +11,8 @@ import {
   updateProfile,
   reauthenticateWithCredential,
   EmailAuthProvider,
+  GoogleAuthProvider,
+  signInWithPopup,
   signOut,
   onAuthStateChanged,
   User,
@@ -66,15 +68,35 @@ export function useAuth() {
   const loginWithEmail = (email: string, password: string) =>
     signInWithEmailAndPassword(auth, email, password);
 
-  const registerWithEmail = async (email: string, password: string, name: string) => {
+  const loginWithGoogle = async () => {
+    const provider = new GoogleAuthProvider();
+    const cred = await signInWithPopup(auth, provider);
+    const userRef = doc(db, 'users', cred.user.uid);
+    const snap = await getDoc(userRef);
+    if (!snap.exists()) {
+      await setDoc(userRef, {
+        name: cred.user.displayName || '',
+        email: cred.user.email || '',
+        whatsapp: '',
+        needsWhatsapp: true,
+        plan: 'start',
+        trialStart: Date.now(),
+        accessGranted: false,
+        createdAt: Date.now(),
+      });
+    }
+    return cred;
+  };
+
+  const registerWithEmail = async (email: string, password: string, name: string, whatsapp: string = '') => {
     const cred = await createUserWithEmailAndPassword(auth, email, password);
     await updateProfile(cred.user, { displayName: name });
     await setDoc(doc(db, 'users', cred.user.uid), {
       name,
       email,
-      whatsapp: '',
+      whatsapp,
       plan: 'start',
-      trialStart: Date.now(), // início do período de 30 dias
+      trialStart: Date.now(),
       accessGranted: false,
       createdAt: Date.now(),
     });
@@ -100,7 +122,7 @@ export function useAuth() {
 
   const logout = () => signOut(auth);
 
-  return { user, loading, loginWithEmail, registerWithEmail, resetPassword, changePassword, updateDisplayName, logout };
+  return { user, loading, loginWithEmail, loginWithGoogle, registerWithEmail, resetPassword, changePassword, updateDisplayName, logout };
 }
 
 // ── User profile (Firestore) ─────────────────────────────
@@ -128,6 +150,7 @@ export interface UserProfileData {
    * Quando false/ausente e o trial expirou, o app exibe a tela de bloqueio.
    */
   accessGranted?: boolean;
+  needsWhatsapp?: boolean;
 }
 
 export async function getUserProfile(uid: string): Promise<UserProfileData | null> {

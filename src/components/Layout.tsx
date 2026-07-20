@@ -1,26 +1,26 @@
-import { ReactNode, useState, useEffect } from 'react';
+import { ReactNode, useState } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import {
   LayoutDashboard, Package, ShoppingCart, BarChart2,
   Settings, MessageCircle, Menu, X, Receipt,
-  Building2, Wallet, ArrowLeftRight, Search, Lock,
+  Building2, Wallet, ArrowLeftRight, Search,
 } from 'lucide-react';
-import { useAuth, getUserProfile } from '../lib/firebase';
+import { useAuth } from '../lib/firebase';
 import { NotificationBell } from './NotificationBell';
 import { Aurora } from './Aurora';
-import { isProUser, ADMIN_EMAILS } from '../lib/plan';
+
 
 const NAV = [
-  { label: 'Visão Geral',      icon: LayoutDashboard, path: '/',                   proOnly: false },
-  { label: 'Produtos',         icon: Package,         path: '/produtos',           proOnly: false },
-  { label: 'Vendas',           icon: ShoppingCart,    path: '/vendas',             proOnly: false },
-  { label: 'Gastos',           icon: Receipt,         path: '/gastos',             proOnly: false },
-  { label: 'Contas a Receber', icon: Wallet,          path: '/contas-a-receber',   proOnly: true  },
-  { label: 'Fluxo de Caixa',   icon: ArrowLeftRight,  path: '/fluxo-de-caixa',     proOnly: true  },
-  { label: 'Fornecedores',     icon: Building2,       path: '/fornecedores',       proOnly: true  },
-  { label: 'Disparador',       icon: MessageCircle,   path: '/disparador',         proOnly: true  },
-  { label: 'Analytics',        icon: BarChart2,       path: '/analytics',          proOnly: true  },
-  { label: 'Configurações',    icon: Settings,        path: '/configuracoes',      proOnly: false },
+  { label: 'Visão Geral',      icon: LayoutDashboard, path: '/',                   },
+  { label: 'Produtos',         icon: Package,         path: '/produtos',           },
+  { label: 'Vendas',           icon: ShoppingCart,    path: '/vendas',             },
+  { label: 'Gastos',           icon: Receipt,         path: '/gastos',             },
+  { label: 'Contas a Receber', icon: Wallet,          path: '/contas-a-receber',   },
+  { label: 'Fluxo de Caixa',   icon: ArrowLeftRight,  path: '/fluxo-de-caixa',     },
+  { label: 'Fornecedores',     icon: Building2,       path: '/fornecedores',       },
+  { label: 'Disparador',       icon: MessageCircle,   path: '/disparador',         },
+  { label: 'Analytics',        icon: BarChart2,       path: '/analytics',          },
+  { label: 'Configurações',    icon: Settings,        path: '/configuracoes',      },
 ];
 
 export function Layout({ children }: { children: ReactNode }) {
@@ -28,15 +28,6 @@ export function Layout({ children }: { children: ReactNode }) {
   const navigate = useNavigate();
   const location = useLocation();
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [userPlan, setUserPlan] = useState<string | undefined>(undefined);
-
-  useEffect(() => {
-    if (!user) return;
-    getUserProfile(user.uid).then(p => setUserPlan(p?.plan));
-  }, [user]);
-
-  const isPro = isProUser(user?.email, userPlan as any) || ADMIN_EMAILS.includes(user?.email || '');
-
   const displayName = user?.displayName || user?.email?.split('@')[0] || 'Usuário';
   const initial = displayName.slice(0, 1).toUpperCase();
 
@@ -95,23 +86,14 @@ export function Layout({ children }: { children: ReactNode }) {
 
         {/* Nav links */}
         <nav className="flex-1 px-2 py-3 space-y-0.5 overflow-y-auto scrollbar-thin">
-          {NAV.map(({ label, icon: Icon, path, proOnly }) => {
+          {NAV.map(({ label, icon: Icon, path }) => {
             const active = location.pathname === path;
-            const locked = proOnly && !isPro;
             return (
               <button
                 key={path}
-                onClick={() => {
-                  if (locked) { navigate('/configuracoes'); setMobileOpen(false); return; }
-                  navigate(path); setMobileOpen(false);
-                }}
+                onClick={() => { navigate(path); setMobileOpen(false); }}
                 className="w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-[13px] font-semibold transition-all text-left"
-                style={locked ? {
-                  color: 'var(--text-dim)',
-                  border: '1px solid transparent',
-                  opacity: 0.45,
-                  cursor: 'default',
-                } : active ? {
+                style={active ? {
                   background: 'rgba(59,130,246,0.14)',
                   color: '#3b82f6',
                   border: '1px solid rgba(59,130,246,0.20)',
@@ -121,8 +103,7 @@ export function Layout({ children }: { children: ReactNode }) {
                 }}
               >
                 <Icon size={15} />
-                <span className="flex-1">{label}</span>
-                {locked && <Lock size={11} style={{ color: 'var(--text-dim)', flexShrink: 0 }} />}
+                {label}
               </button>
             );
           })}

@@ -292,10 +292,10 @@ function LoteForm({ product, initial, onSave, onCancel, suppliers }: {
   const [buyDate, setBuyDate] = useState(initial?.buyDate || new Date().toISOString().split('T')[0]);
   const [supplierId, setSupplierId] = useState(initial?.supplierId || '');
   const [notes, setNotes] = useState(initial?.notes || '');
+  const [sellPrice, setSellPrice] = useState(initial?.sellPrice || product.sellPrice);
 
   // Custo por unidade calculado automaticamente
   const buyPrice = quantity > 0 ? totalPago / quantity : 0;
-  const sellPrice = product.sellPrice;
   const lucro = lucroUnitario(sellPrice, buyPrice);
   const mk = markup(sellPrice, buyPrice);
 
@@ -351,6 +351,15 @@ function LoteForm({ product, initial, onSave, onCancel, suppliers }: {
           </div>
         </div>
       )}
+
+      {/* Preço de venda por lote */}
+      <div>
+        <label className={labelCls}>Preço de venda (R$) *</label>
+        <input type="number" min="0" step="0.01" required value={sellPrice || ''}
+          onChange={e => setSellPrice(+e.target.value)}
+          placeholder="0,00" className={inputCls} />
+        <p className="text-xs text-[var(--text-muted)] mt-1">Padrão do produto: {fmt(product.sellPrice)}</p>
+      </div>
 
       <div className="grid grid-cols-2 gap-3">
         <div>

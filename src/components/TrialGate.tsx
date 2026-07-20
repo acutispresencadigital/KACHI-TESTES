@@ -1,7 +1,9 @@
 import { useEffect, useState } from 'react';
+import { Aurora } from './Aurora';
 import { Package, MessageCircle, Clock, Copy, Check } from 'lucide-react';
 import { useAuth, getUserProfile, UserProfileData } from '../lib/firebase';
 import { ADMIN_EMAILS, SUPORTE_WHATSAPP, PIX_KEY } from '../lib/plan';
+import { WhatsappGate } from './WhatsappGate';
 
 const TRIAL_DAYS = 30;
 
@@ -48,6 +50,11 @@ export function TrialGate({ children }: { children: React.ReactNode }) {
   if (ADMIN_EMAILS.includes(user.email || '')) return <>{children}</>;
 
   // Acesso liberado manualmente pelo admin
+  // Usuário Google sem WhatsApp ainda
+  if (profile.needsWhatsapp) {
+    return <WhatsappGate userId={user.uid} onComplete={() => setProfile({ ...profile, needsWhatsapp: false })} />;
+  }
+
   if (profile.accessGranted) return <>{children}</>;
 
   const trialStart = profile.trialStart || Date.now();
@@ -77,10 +84,11 @@ export function TrialGate({ children }: { children: React.ReactNode }) {
   }
 
   // Trial expirado → tela de bloqueio
-  const waMsg = 'Ol%C3%A1%2C+quero+assinar+o+KACHI+%28R%24+9%2C90%2Fm%C3%AAs%29%21';
+  const waMsg = 'Ol%C3%A1%2C+quero+continuar+usando+o+KACHI+e+fazer+minha+contribui%C3%A7%C3%A3o%21';
 
   return (
-    <div className="min-h-screen flex flex-col items-center justify-center bg-[var(--bg-main)] p-6 text-center">
+    <div className="relative min-h-screen flex flex-col items-center justify-center bg-[var(--bg-main)] p-6 text-center">
+      <Aurora />
       <div className="max-w-md w-full space-y-6">
         <div className="w-16 h-16 rounded-2xl bg-[#facc15] flex items-center justify-center mx-auto shadow-lg shadow-yellow-400/20">
           <Package size={32} className="text-[#07070f]" />
@@ -104,12 +112,12 @@ export function TrialGate({ children }: { children: React.ReactNode }) {
           </div>
 
           <p className="text-sm text-[var(--text-muted)] leading-relaxed">
-            {'Obrigado por usar o KACHI! Para continuar, faça o Pix de R$ 9,90 e mande o comprovante no WhatsApp. Seu acesso é liberado em minutos.'}
+            {'Obrigado por usar o KACHI! Para continuar, faça uma contribuição a partir de R$ 5,00 via Pix e envie o comprovante no WhatsApp. Seu acesso é liberado em minutos.'}
           </p>
 
           <div className="p-3 bg-[#facc15]/10 border border-[#facc15]/30 rounded-xl">
-              <p className="text-xs font-black text-[#facc15]">Plano Único — R$ 9,90/mês</p>
-              <p className="text-xs text-[var(--text-muted)] mt-0.5">Acesso completo a tudo. Pague via Pix e mande o comprovante.</p>
+              <p className="text-xs font-black text-[#facc15]">Contribuição Livre — a partir de R$ 5,00/mês</p>
+              <p className="text-xs text-[var(--text-muted)] mt-0.5">Você define o valor. Pague via Pix e mande o comprovante.</p>
             </div>
 
           <CopyPix />
@@ -117,7 +125,7 @@ export function TrialGate({ children }: { children: React.ReactNode }) {
           <a href={`${SUPORTE_WHATSAPP}?text=${waMsg}`} target="_blank" rel="noreferrer"
             className="flex items-center justify-center gap-2 w-full py-3.5 bg-emerald-500 text-white rounded-xl font-black text-sm hover:bg-emerald-600 transition-colors shadow-lg shadow-emerald-500/20">
             <MessageCircle size={18} />
-            {'Assinar por R$ 9,90/mês'}
+            {'Contribuir e continuar'}
           </a>
 
           <p className="text-[10px] text-[var(--text-muted)] text-center">

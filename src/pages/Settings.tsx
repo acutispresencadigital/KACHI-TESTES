@@ -302,11 +302,11 @@ export default function SettingsPage() {
                         ) : (
                           <span className="absolute top-4 right-4 px-2.5 py-1 bg-[#facc15] text-[#07070f] text-[10px] font-black rounded-full uppercase tracking-wider">⚡ Tudo incluso</span>
                         )}
-                        <span className="px-2.5 py-1 bg-[#facc15]/10 border border-[#facc15]/30 text-[10px] font-black text-[#07070f] dark:text-[#facc15] rounded-full uppercase tracking-wider w-fit">Plano Único</span>
+                        <span className="px-2.5 py-1 bg-[#facc15]/10 border border-[#facc15]/30 text-[10px] font-black text-[#07070f] dark:text-[#facc15] rounded-full uppercase tracking-wider w-fit">Contribuição Livre</span>
                         <h3 className="text-2xl font-black text-[var(--text-main)] mt-3">
-                          R$ 9,90 <span className="text-sm font-semibold text-[var(--text-muted)]">/mês</span>
+                          A partir de R$ 5 <span className="text-sm font-semibold text-[var(--text-muted)]">/mês</span>
                         </h3>
-                        <p className="text-xs text-[var(--text-muted)] mb-4">Acesso completo a tudo. 30 dias grátis para testar.</p>
+                        <p className="text-xs text-[var(--text-muted)] mb-4">Você define o valor. 30 dias grátis para testar.</p>
                         <ul className="space-y-2 flex-1">
                           {[
                             'Produtos e lotes ilimitados',
@@ -330,7 +330,7 @@ export default function SettingsPage() {
                             Plano ativo
                           </div>
                         ) : (
-                          <a href="https://wa.me/5553999728023?text=Quero+assinar+o+KACHI+%28R%24+9%2C90%2Fm%C3%AAs%29" target="_blank" rel="noreferrer"
+                          <a href="https://wa.me/5553999728023?text=Quero+continuar+usando+o+KACHI+e+fazer+minha+contribui%C3%A7%C3%A3o%21" target="_blank" rel="noreferrer"
                             className="block w-full mt-5 py-3 bg-[#facc15] text-[#07070f] rounded-xl text-sm font-black text-center hover:bg-yellow-300 transition-colors shadow-lg shadow-yellow-400/20">
                             ⚡ Assinar agora
                           </a>

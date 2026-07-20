@@ -334,16 +334,16 @@ export const LandingPage = () => {
       </section>
 
       {/* Pricing */}
-      <section id="pricing" className="px-6 py-24 max-w-4xl mx-auto text-center">
+      <section id="pricing" className="px-6 py-12 max-w-4xl mx-auto text-center">
         <p className="text-[10px] font-black tracking-[0.2em] uppercase text-blue-500 mb-2">Preço</p>
         <h2 className="text-3xl sm:text-4xl font-black tracking-tight leading-none mb-3">Simples assim.</h2>
-        <p className="text-white/55 text-sm font-medium mb-16">30 dias grátis. Depois, R$ 9,90/mês. Sem surpresa.</p>
+        <p className="text-white/55 text-sm font-medium mb-16">30 dias grátis. Depois, contribua a partir de R$ 5/mês.</p>
 
         <div className="max-w-sm mx-auto text-left">
           <div className="bg-blue-600/10 border border-blue-600/30 rounded-2xl p-8 flex flex-col relative overflow-hidden shadow-2xl shadow-blue-600/10">
             <div className="absolute top-0 right-0 bg-blue-600 px-4 py-1 rounded-bl-xl text-[10px] font-black uppercase text-white">⚡ Tudo incluso</div>
-            <div className="text-[9px] font-black tracking-[0.2em] uppercase text-blue-500 mb-2">Plano Único</div>
-            <div className="text-4xl font-black tracking-tight mb-1">R$ 9,90 <span className="text-sm font-medium text-white/30">/mês</span></div>
+            <div className="text-[9px] font-black tracking-[0.2em] uppercase text-blue-500 mb-2">Contribuição Livre</div>
+            <div className="text-4xl font-black tracking-tight mb-1">A partir de R$ 5 <span className="text-sm font-medium text-white/30">/mês</span></div>
             <p className="text-[11px] text-white/55 font-medium mb-8">30 dias grátis para testar. Sem cartão.</p>
 
             <div className="space-y-3 mb-10">
