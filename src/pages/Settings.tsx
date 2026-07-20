@@ -6,7 +6,7 @@ import { isProUser, getEffectivePlan } from '../lib/plan';
 import { subscribeCollection, paymentMethodsRef, addPaymentMethod, updatePaymentMethod, deletePaymentMethod, seedDefaultPaymentMethods, recalculateAllStock } from '../lib/db';
 import { PaymentMethod, PlanTier } from '../lib/types';
 
-type SettingsTab = 'perfil' | 'preferencias' | 'plano' | 'pagamentos' | 'seguranca';
+type SettingsTab = 'perfil' | 'plano' | 'pagamentos' | 'seguranca';
 
 export default function SettingsPage() {
   const { user, logout, changePassword, updateDisplayName } = useAuth();
@@ -104,7 +104,6 @@ export default function SettingsPage() {
 
   const TABS = [
     { key: 'perfil', label: 'Perfil', icon: User },
-    { key: 'preferencias', label: 'Preferências', icon: Sliders },
     { key: 'pagamentos', label: 'Formas de Pagamento', icon: Wallet },
     { key: 'plano', label: 'Plano e Assinatura', icon: CreditCard },
     { key: 'seguranca', label: 'Segurança', icon: Shield },
@@ -121,7 +120,7 @@ export default function SettingsPage() {
         </div>
         <div>
           <h1 className="text-2xl font-black text-[var(--text-main)]">Configurações</h1>
-          <p className="text-sm text-[var(--text-muted)]">Gerencie seu perfil, preferências e segurança da sua conta.</p>
+          <p className="text-sm text-[var(--text-muted)]">Gerencie seu perfil e segurança da sua conta.</p>
         </div>
       </div>
 
@@ -204,37 +203,6 @@ export default function SettingsPage() {
                 </button>
               </div>
             </form>
-          )}
-
-          {/* Preferências */}
-          {tab === 'preferencias' && (
-            <div className="space-y-5">
-              <div>
-                <h2 className="font-black text-[var(--text-main)] mb-1">Preferências da Interface</h2>
-                <p className="text-sm text-[var(--text-muted)]">Personalize sua experiência visual no KACHI.</p>
-              </div>
-
-              {[
-                { icon: Moon, label: 'Modo Escuro', desc: 'Alternar entre tema claro e escuro.', value: dark, toggle },
-              ].map(({ icon: Icon, label, desc, value, toggle: toggleFn }) => (
-                <div key={label} className="flex items-center justify-between p-4 bg-[var(--bg-main)] border border-[var(--border)] rounded-xl">
-                  <div className="flex items-center gap-3">
-                    <div className="w-9 h-9 rounded-lg bg-[var(--bg-card)] border border-[var(--border)] flex items-center justify-center text-[var(--text-muted)]">
-                      <Icon size={16} />
-                    </div>
-                    <div>
-                      <p className="font-bold text-sm text-[var(--text-main)]">{label}</p>
-                      <p className="text-xs text-[var(--text-muted)]">{desc}</p>
-                    </div>
-                  </div>
-                  <button onClick={toggleFn}
-                    className={`w-12 h-6 rounded-full transition-colors relative flex-shrink-0 ${value ? 'bg-[#3b82f6]' : 'bg-[var(--border-strong)] border border-[var(--border)]'}`}
-                    style={{ '--border-strong': 'rgba(0,0,0,0.15)' } as any}>
-                    <div className={`w-4 h-4 rounded-full bg-white absolute top-1 transition-all shadow ${value ? 'left-7' : 'left-1'}`} />
-                  </button>
-                </div>
-              ))}
-            </div>
           )}
 
           {/* Formas de Pagamento */}
