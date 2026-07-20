@@ -43,17 +43,22 @@ export function TrialGate({ children }: { children: React.ReactNode }) {
     getUserProfile(user.uid).then(p => { setProfile(p); setLoaded(true); });
   }, [user]);
 
-  if (!loaded) return null;
+  if (!loaded || (!profile && user)) return (
+    <div style={{ minHeight: '100vh', background: 'var(--bg-main)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+      <div style={{ width: 32, height: 32, border: '3px solid rgba(59,130,246,0.2)', borderTop: '3px solid #3b82f6', borderRadius: '50%', animation: 'spin 0.8s linear infinite' }} />
+      <style>{`@keyframes spin { to { transform: rotate(360deg); } }`}</style>
+    </div>
+  );
   if (!user) return <>{children}</>;
-  if (!profile) return null;
 
   // Admin nunca bloqueia
   if (ADMIN_EMAILS.includes(user.email || '')) return <>{children}</>;
 
-  // Acesso liberado manualmente pelo admin
+  if (!profile) return null;
+
   // Usuário Google sem WhatsApp ainda
   if (profile.needsWhatsapp) {
-    return <WhatsappGate userId={user.uid} onComplete={() => setProfile({ ...profile, needsWhatsapp: false })} />;
+    return <WhatsappGate userId={user.uid} onComplete={() => setProfile(p => p ? { ...p, needsWhatsapp: false } : p)} />;
   }
 
   if (profile.accessGranted) return <>{children}</>;
